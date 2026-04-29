@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "quill/dist/quill.snow.css";
+
+:root {
+  color-scheme: dark;
+}
+
+/** tw fix */
+h1,h2,h3,h4,h5 {
+  font-weight: 600;
+}
+
+.editor-shell {
+  --editor-bg: #0F0F11;
+  --editor-bg-soft: #121214;
+  --editor-border: rgba(255, 255, 255, 0.05);
+  --editor-text: #CBD5E1; /* slate-300 */
+  --editor-placeholder: #64748B; /* slate-500 */
+  --ql-toolbar-icon: #64748B;
+  --ql-toolbar-icon-hover: #818CF8; /* indigo-400 */
+  --ql-toolbar-icon-active: #6366F1; /* indigo-500 */
+  --ql-toolbar-icon-disabled: #334155;
+  --ql-toolbar-button-hover-bg: rgba(99, 102, 241, 0.1);
+  
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.editor-shell .ql-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+/* контейнер */
+.editor-shell .ql-toolbar.ql-snow {
+  background: var(--editor-bg-soft);
+  border-color: var(--editor-border);
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+.editor-shell .ql-container.ql-snow {
+  background: var(--editor-bg);
+  border: none;
+  border-radius: 0;
+  font-size: 0.95rem;
+}
+
+.editor-shell .ql-editor {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto !important;
+  color: var(--editor-text);
+  line-height: 1.6;
+}
+
+/* ===================== ICON BASE RESET ===================== */
+
+.editor-shell .ql-snow .ql-stroke,
+.editor-shell .ql-snow .ql-stroke-miter {
+  stroke: var(--ql-toolbar-icon);
+}
+
+.editor-shell .ql-snow .ql-fill,
+.editor-shell .ql-snow .ql-stroke.ql-fill {
+  fill: var(--ql-toolbar-icon);
+}
+
+.editor-shell .ql-snow .ql-picker,
+.editor-shell .ql-snow .ql-picker-label,
+.editor-shell .ql-snow .ql-picker-item,
+.editor-shell .ql-snow.ql-toolbar button {
+  color: var(--ql-toolbar-icon);
+}
+
+/* ===================== HOVER ===================== */
+
+.editor-shell .ql-snow.ql-toolbar button:hover,
+.editor-shell .ql-snow .ql-picker-label:hover {
+  background: var(--ql-toolbar-button-hover-bg);
+  color: var(--ql-toolbar-icon-hover);
+}
+
+.editor-shell .ql-snow.ql-toolbar button:hover .ql-stroke,
+.editor-shell .ql-snow .ql-picker-label:hover .ql-stroke,
+.editor-shell .ql-snow .ql-picker-label:hover .ql-stroke-miter {
+  stroke: var(--ql-toolbar-icon-hover);
+}
+
+.editor-shell .ql-snow.ql-toolbar button:hover .ql-fill,
+.editor-shell .ql-snow .ql-picker-label:hover .ql-fill,
+.editor-shell .ql-snow .ql-picker-label:hover .ql-stroke.ql-fill {
+  fill: var(--ql-toolbar-icon-hover);
+}
+
+/* ===================== ACTIVE ===================== */
+
+.editor-shell .ql-snow.ql-toolbar button.ql-active,
+.editor-shell .ql-snow .ql-picker-label.ql-active,
+.editor-shell .ql-snow .ql-picker-item.ql-selected,
+.editor-shell .ql-snow .ql-picker.ql-expanded .ql-picker-label {
+  color: var(--ql-toolbar-icon-active);
+}
+
+.editor-shell .ql-snow.ql-toolbar button.ql-active .ql-stroke,
+.editor-shell .ql-snow .ql-picker-label.ql-active .ql-stroke,
+.editor-shell .ql-snow .ql-picker.ql-expanded .ql-picker-label .ql-stroke,
+.editor-shell .ql-snow.ql-toolbar button.ql-active .ql-stroke-miter {
+  stroke: var(--ql-toolbar-icon-active);
+}
+
+.editor-shell .ql-snow.ql-toolbar button.ql-active .ql-fill,
+.editor-shell .ql-snow .ql-picker-label.ql-active .ql-fill,
+.editor-shell .ql-snow .ql-picker.ql-expanded .ql-picker-label .ql-fill,
+.editor-shell .ql-snow.ql-toolbar button.ql-active .ql-stroke.ql-fill {
+  fill: var(--ql-toolbar-icon-active);
+}
+
+/* ===================== DISABLED ===================== */
+
+.editor-shell .ql-snow.ql-toolbar button:disabled {
+  color: var(--ql-toolbar-icon-disabled);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.editor-shell .ql-snow.ql-toolbar button:disabled .ql-stroke,
+.editor-shell .ql-snow.ql-toolbar button:disabled .ql-stroke-miter {
+  stroke: var(--ql-toolbar-icon-disabled);
+}
+
+.editor-shell .ql-snow.ql-toolbar button:disabled .ql-fill,
+.editor-shell .ql-snow.ql-toolbar button:disabled .ql-stroke.ql-fill {
+  fill: var(--ql-toolbar-icon-disabled);
+}
+
+.editor-shell .ql-snow a {
+  color: var(--ql-toolbar-icon-active);
+}
+
+.editor-shell .ql-editor.ql-blank::before {
+  color: var(--editor-placeholder);
+  opacity: 1;
+  font-style: normal;
+}
+
+.editor-shell .ql-snow .ql-picker-label::before,
+.editor-shell .ql-snow .ql-picker-item::before {
+  color: currentColor;
+}
+
+.editor-shell .ql-snow .ql-picker-label svg .ql-stroke,
+.editor-shell .ql-snow .ql-picker-label svg .ql-stroke-miter {
+  stroke: currentColor;
+}
+
+.editor-shell .ql-snow .ql-picker-label svg .ql-fill {
+  fill: currentColor;
+}
+
+.editor-shell .ql-snow .ql-picker-label,
+.editor-shell .ql-snow.ql-toolbar button {
+  opacity: 1;
+}
+
+.editor-shell .ql-snow .ql-picker-item:hover {
+  color: var(--ql-toolbar-icon-hover);
+}
+
+.editor-shell .ql-snow .ql-picker.ql-expanded .ql-picker-label::before {
+  color: var(--ql-toolbar-icon-active);
+}
+
+.editor-shell .source-editor-container {
+  flex: 1;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: #0D0D0F;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-shell .source-editor-container .cm-editor {
+  flex: 1;
+  min-height: 0;
+}
+
+.editor-shell .source-editor-container .cm-scroller {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

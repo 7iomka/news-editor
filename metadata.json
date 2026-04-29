@@ -1,0 +1,6 @@
+{
+  "name": "Pro Rich Text Editor",
+  "description": "A dark-themed rich text editor with Quill and CodeMirror source view integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
